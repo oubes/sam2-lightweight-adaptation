@@ -11,6 +11,7 @@ class ISICDataset(Dataset):
         self.image_size = image_size
 
         names = sorted(f for f in os.listdir(self.img_dir) if f.endswith(".jpg"))
+        self.names = names
 
     def __len__(self):
         return len(self.names)
