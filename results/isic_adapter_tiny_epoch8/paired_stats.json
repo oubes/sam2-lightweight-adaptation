@@ -1,0 +1,340 @@
+{
+  "baseline": "original",
+  "model": "epoch8",
+  "isic_threshold": 0.65,
+  "splits": {
+    "train": {
+      "prompt_mismatches": 0,
+      "modes": {
+        "box": {
+          "n_images": 2594,
+          "original": {
+            "iou": {
+              "mean": 0.7205829859490056,
+              "sd": 0.2031159412894298,
+              "median": 0.7792032070744274
+            },
+            "dice": {
+              "mean": 0.8154567531032616,
+              "sd": 0.19110190434904628,
+              "median": 0.8759013067696316
+            },
+            "thresholded_jaccard": 0.6269028420760503,
+            "frac_iou_below_threshold": 0.22320740169622205
+          },
+          "epoch8": {
+            "iou": {
+              "mean": 0.8757525421878781,
+              "sd": 0.0792830890403681,
+              "median": 0.8927817090977926
+            },
+            "dice": {
+              "mean": 0.9314078827749578,
+              "sd": 0.05744429863454242,
+              "median": 0.9433541171769833
+            },
+            "thresholded_jaccard": 0.8722577179938954,
+            "frac_iou_below_threshold": 0.008481110254433308
+          },
+          "paired": {
+            "mean_delta_iou": 0.15516955623887244,
+            "frac_improved": 0.9483423284502699,
+            "frac_worse": 0.051657671549730146,
+            "wilcoxon_z": 43.08765769451463,
+            "wilcoxon_p": 0.0,
+            "wilcoxon_n": 2594,
+            "largest_drops": [
+              {
+                "image": "ISIC_0010071",
+                "delta_iou": -0.12918536149113977
+              },
+              {
+                "image": "ISIC_0012705",
+                "delta_iou": -0.12721058362732218
+              },
+              {
+                "image": "ISIC_0013577",
+                "delta_iou": -0.11536517372791222
+              }
+            ]
+          }
+        },
+        "point": {
+          "n_images": 2594,
+          "original": {
+            "iou": {
+              "mean": 0.5091046690845489,
+              "sd": 0.2649123100950341,
+              "median": 0.5593341975347834
+            },
+            "dice": {
+              "mean": 0.6273758304215402,
+              "sd": 0.27380361070823306,
+              "median": 0.7174013080619277
+            },
+            "thresholded_jaccard": 0.2856358323755426,
+            "frac_iou_below_threshold": 0.6310717039321512
+          },
+          "epoch8": {
+            "iou": {
+              "mean": 0.7247111400063498,
+              "sd": 0.23313695814031848,
+              "median": 0.8058114152938021
+            },
+            "dice": {
+              "mean": 0.812539011281284,
+              "sd": 0.20944282366889436,
+              "median": 0.8924646346480491
+            },
+            "thresholded_jaccard": 0.6217190560569902,
+            "frac_iou_below_threshold": 0.2609868928296068
+          },
+          "paired": {
+            "mean_delta_iou": 0.215606470921801,
+            "frac_improved": 0.9290670778720124,
+            "frac_worse": 0.07093292212798766,
+            "wilcoxon_z": 40.461443402756764,
+            "wilcoxon_p": 0.0,
+            "wilcoxon_n": 2594,
+            "largest_drops": [
+              {
+                "image": "ISIC_0000368",
+                "delta_iou": -0.800219136770234
+              },
+              {
+                "image": "ISIC_0010056",
+                "delta_iou": -0.7999903618820575
+              },
+              {
+                "image": "ISIC_0011347",
+                "delta_iou": -0.6889909276805132
+              }
+            ]
+          }
+        }
+      }
+    },
+    "val": {
+      "prompt_mismatches": 0,
+      "modes": {
+        "box": {
+          "n_images": 100,
+          "original": {
+            "iou": {
+              "mean": 0.7923955857272058,
+              "sd": 0.17607454266240996,
+              "median": 0.8416191327451805
+            },
+            "dice": {
+              "mean": 0.8688883611596309,
+              "sd": 0.15877679304083558,
+              "median": 0.9139985160207647
+            },
+            "thresholded_jaccard": 0.7431730865422655,
+            "frac_iou_below_threshold": 0.12
+          },
+          "epoch8": {
+            "iou": {
+              "mean": 0.9022148577346311,
+              "sd": 0.048444852749836544,
+              "median": 0.9112635229036714
+            },
+            "dice": {
+              "mean": 0.9478910269266255,
+              "sd": 0.0276244561788782,
+              "median": 0.9535711804192599
+            },
+            "thresholded_jaccard": 0.9022148577346311,
+            "frac_iou_below_threshold": 0.0
+          },
+          "paired": {
+            "mean_delta_iou": 0.10981927200742515,
+            "frac_improved": 0.87,
+            "frac_worse": 0.13,
+            "wilcoxon_z": 7.5849446049957505,
+            "wilcoxon_p": 3.326291468175642e-14,
+            "wilcoxon_n": 100,
+            "largest_drops": [
+              {
+                "image": "ISIC_0022657",
+                "delta_iou": -0.07513967612262817
+              },
+              {
+                "image": "ISIC_0036147",
+                "delta_iou": -0.07026502743058172
+              },
+              {
+                "image": "ISIC_0020418",
+                "delta_iou": -0.06051120258110265
+              }
+            ]
+          }
+        },
+        "point": {
+          "n_images": 100,
+          "original": {
+            "iou": {
+              "mean": 0.582080551887651,
+              "sd": 0.26313993657762,
+              "median": 0.6612061195581422
+            },
+            "dice": {
+              "mean": 0.694267589680439,
+              "sd": 0.2542390991096527,
+              "median": 0.7960534419142056
+            },
+            "thresholded_jaccard": 0.4126836889958719,
+            "frac_iou_below_threshold": 0.48
+          },
+          "epoch8": {
+            "iou": {
+              "mean": 0.7649518397868408,
+              "sd": 0.20954858662381876,
+              "median": 0.8609128467685445
+            },
+            "dice": {
+              "mean": 0.8460110138299494,
+              "sd": 0.17791458855612668,
+              "median": 0.9252578260415898
+            },
+            "thresholded_jaccard": 0.691118863855686,
+            "frac_iou_below_threshold": 0.19
+          },
+          "paired": {
+            "mean_delta_iou": 0.18287128789919,
+            "frac_improved": 0.82,
+            "frac_worse": 0.18,
+            "wilcoxon_z": 6.467489030823665,
+            "wilcoxon_p": 9.964477157927907e-11,
+            "wilcoxon_n": 100,
+            "largest_drops": [
+              {
+                "image": "ISIC_0012633",
+                "delta_iou": -0.5603702141247376
+              },
+              {
+                "image": "ISIC_0021714",
+                "delta_iou": -0.545218819580434
+              },
+              {
+                "image": "ISIC_0018248",
+                "delta_iou": -0.36519654287389614
+              }
+            ]
+          }
+        }
+      }
+    },
+    "test": {
+      "prompt_mismatches": 0,
+      "modes": {
+        "box": {
+          "n_images": 1000,
+          "original": {
+            "iou": {
+              "mean": 0.786312154870898,
+              "sd": 0.1799426643719826,
+              "median": 0.84146438959111
+            },
+            "dice": {
+              "mean": 0.8644630917814199,
+              "sd": 0.1612301589977845,
+              "median": 0.9139078517645651
+            },
+            "thresholded_jaccard": 0.7290376209087295,
+            "frac_iou_below_threshold": 0.136
+          },
+          "epoch8": {
+            "iou": {
+              "mean": 0.892450405602485,
+              "sd": 0.07419229573338545,
+              "median": 0.9106746299401548
+            },
+            "dice": {
+              "mean": 0.9411325726427313,
+              "sd": 0.053388742383333986,
+              "median": 0.9532493032525364
+            },
+            "thresholded_jaccard": 0.8873058180513853,
+            "frac_iou_below_threshold": 0.011
+          },
+          "paired": {
+            "mean_delta_iou": 0.10613825073158695,
+            "frac_improved": 0.868,
+            "frac_worse": 0.132,
+            "wilcoxon_z": 23.97993193439183,
+            "wilcoxon_p": 4.504148385983917e-127,
+            "wilcoxon_n": 1000,
+            "largest_drops": [
+              {
+                "image": "ISIC_0019703",
+                "delta_iou": -0.30140937857398414
+              },
+              {
+                "image": "ISIC_0036067",
+                "delta_iou": -0.24732803255305355
+              },
+              {
+                "image": "ISIC_0015977",
+                "delta_iou": -0.11987188402425986
+              }
+            ]
+          }
+        },
+        "point": {
+          "n_images": 1000,
+          "original": {
+            "iou": {
+              "mean": 0.5668091872802813,
+              "sd": 0.2836857075383196,
+              "median": 0.6400772507025576
+            },
+            "dice": {
+              "mean": 0.6730057390155336,
+              "sd": 0.28349874703214706,
+              "median": 0.7805452382816784
+            },
+            "thresholded_jaccard": 0.3899198224433265,
+            "frac_iou_below_threshold": 0.517
+          },
+          "epoch8": {
+            "iou": {
+              "mean": 0.7331349774413887,
+              "sd": 0.25078153565266476,
+              "median": 0.8412155800969018
+            },
+            "dice": {
+              "mean": 0.8133853966125806,
+              "sd": 0.22905063440566797,
+              "median": 0.9137610720262466
+            },
+            "thresholded_jaccard": 0.6450808156266381,
+            "frac_iou_below_threshold": 0.25
+          },
+          "paired": {
+            "mean_delta_iou": 0.1663257901611073,
+            "frac_improved": 0.823,
+            "frac_worse": 0.177,
+            "wilcoxon_z": 20.299039200755118,
+            "wilcoxon_p": 1.311235713089155e-91,
+            "wilcoxon_n": 1000,
+            "largest_drops": [
+              {
+                "image": "ISIC_0036078",
+                "delta_iou": -0.9386046076679838
+              },
+              {
+                "image": "ISIC_0022313",
+                "delta_iou": -0.7941280837069906
+              },
+              {
+                "image": "ISIC_0023306",
+                "delta_iou": -0.66581323460595
+              }
+            ]
+          }
+        }
+      }
+    }
+  }
+}

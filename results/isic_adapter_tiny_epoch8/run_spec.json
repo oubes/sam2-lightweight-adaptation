@@ -1,0 +1,17 @@
+{
+  "base_checkpoint": "/content/drive/MyDrive/SAM2_ISIC_Project/checkpoints/sam2.1_hiera_tiny.pt",
+  "tuned_checkpoint": "/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/checkpoints/checkpoint_8.pt",
+  "config": "/content/drive/MyDrive/SAM2_ISIC_Project/sam2/sam2/configs/sam2.1_training/sam2.1_hiera_b+_MOSE_finetune.yaml",
+  "splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "expected_counts": {
+    "train": 2594,
+    "val": 100,
+    "test": 1000
+  },
+  "box_prompt": "tight ground-truth bounding box without padding",
+  "point_prompt": "one positive interior point and one negative exterior point"
+}
