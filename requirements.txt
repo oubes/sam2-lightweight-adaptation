@@ -1,3 +1,4 @@
+# Dependencies from SAM2
 # ---- Direct dependencies (declared by SAM-2==1.0) ----
 torch==2.15.0
 torchvision==0.29.2
@@ -43,3 +44,7 @@ nvidia-cusolver==12.2.0.11 ; sys_platform == "linux"
 nvidia-cusparse==12.7.10.12 ; sys_platform == "linux"
 nvidia-nvtx==13.2.86 ; sys_platform == "linux"
 triton==3.9.0 ; sys_platform == "linux"
+# End of SAM2 dependencies
+
+# ---- Added for the project ----
+scipy==1.18.1
