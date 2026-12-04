@@ -1,0 +1,13 @@
+model,split,mode,samples,mean_iou,mean_dice,results_csv
+original,train,box,2594,0.7205829859490056,0.8154567531032616,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/train_original.csv
+original,train,point,2594,0.5091046690845489,0.6273758304215402,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/train_original.csv
+original,val,box,100,0.7923955857272058,0.8688883611596309,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/val_original.csv
+original,val,point,100,0.582080551887651,0.694267589680439,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/val_original.csv
+original,test,box,1000,0.786312154870898,0.8644630917814199,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/test_original.csv
+original,test,point,1000,0.5668091872802813,0.6730057390155335,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/test_original.csv
+epoch8,train,box,2594,0.8757525421878781,0.9314078827749578,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/train_epoch8.csv
+epoch8,train,point,2594,0.7247111400063498,0.812539011281284,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/train_epoch8.csv
+epoch8,val,box,100,0.9022148577346311,0.9478910269266255,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/val_epoch8.csv
+epoch8,val,point,100,0.7649518397868408,0.8460110138299496,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/val_epoch8.csv
+epoch8,test,box,1000,0.892450405602485,0.9411325726427313,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/test_epoch8.csv
+epoch8,test,point,1000,0.7331349774413887,0.8133853966125806,/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny/evaluation_tight_box_point_epoch8/test_epoch8.csv
