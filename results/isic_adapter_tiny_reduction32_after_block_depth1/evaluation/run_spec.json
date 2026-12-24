@@ -1,0 +1,20 @@
+{
+  "model": "before_block_reduction16",
+  "checkpoint": "/content/drive/MyDrive/SAM2_ISIC_Project/runs/isic_adapter_tiny_reduction32_after_block/checkpoints/checkpoint_8.pt",
+  "config": "/content/drive/MyDrive/SAM2_ISIC_Project/sam2/sam2/configs/sam2.1_training/sam2.1_hiera_b+_MOSE_finetune.yaml",
+  "splits": [
+    "train",
+    "val",
+    "test"
+  ],
+  "expected_counts": {
+    "train": 2594,
+    "val": 100,
+    "test": 1000
+  },
+  "adapter_placement": "before every Hiera block",
+  "adapter_count": 12,
+  "adapter_reduction": 16,
+  "box_prompt": "tight ground-truth bounding box without padding",
+  "point_prompt": "one positive interior point and one negative exterior point; negative point is (0, 0) when the mask fills the image"
+}
