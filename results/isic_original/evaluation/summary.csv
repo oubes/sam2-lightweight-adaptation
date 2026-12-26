@@ -1,0 +1,7 @@
+model,split,mode,samples,mean_iou,median_iou,std_iou_population,mean_dice,median_dice,std_dice_population
+original,train,box,2594,0.7206,0.7792,0.2031,0.8155,0.8759,0.1911
+original,train,point,2594,0.5091,0.5593,0.2649,0.6274,0.7174,0.2738
+original,val,box,100,0.7924,0.8416,0.1761,0.8689,0.914,0.1588
+original,val,point,100,0.5821,0.6612,0.2631,0.6943,0.7961,0.2542
+original,test,box,1000,0.7863,0.8415,0.1799,0.8645,0.9139,0.1612
+original,test,point,1000,0.5668,0.6401,0.2837,0.673,0.7805,0.2835
