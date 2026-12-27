@@ -51,8 +51,6 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 │   │   │   └── summary.csv
 │   │   └── samples/{train,val,test}/
 │   └── summary.csv
-├── analysis/paired_stats.py
-├── dataset.py
 ├── requirements.txt
 └── README.md
 ```
@@ -168,7 +166,7 @@ Install the official [SAM 2 repository](https://github.com/facebookresearch/sam2
 
 The experiments use the ISIC 2018 Task 1 lesion boundary segmentation splits: 2,594 training, 100 validation and 1,000 test images. Follow the original ISIC dataset terms and attribution requirements.
 
-The raw dataset layout used by `dataset.py` is
+The expected raw dataset layout is
 
 ```text
 data/
@@ -197,14 +195,6 @@ The reported experiments use eight epochs. Verify the actual checkpoint and arch
 Set the run directory, checkpoint, model name, Hiera source and data cache consistently for each experiment. Notebook settings are editable examples and may need adjustment when switching runs.
 
 Box prompts use the tight ground-truth bounding box. The notebook point policy uses one interior positive point and one background negative point derived from the ground truth. Predictions are evaluated with per-image IoU and Dice. For exact visual agreement, use the masks saved by the same evaluation run when available.
-
-## Statistical analysis
-
-`analysis/paired_stats.py` compares paired per-image results, including Wilcoxon signed-rank statistics and largest drops. It expects `<split>_<model>.csv` files with compatible columns. Prepare matching filenames and verify image IDs and prompt coordinates before running it.
-
-```bash
-python analysis/paired_stats.py --help
-```
 
 ## Team
 
