@@ -211,7 +211,7 @@ Images use `ISIC_xxxxxxx.jpg` and masks use `ISIC_xxxxxxx_segmentation.png`. The
 4. Use the YAML in `Training/Training Config/` and check its paths and training settings in the notebook.
 5. Run the training notebook and keep the checkpoint in the matching experiment run directory.
 
-The reported experiments use eight epochs. Verify the actual checkpoint and architecture match before evaluation.
+All reported checkpoints were evaluated after eight epochs. The reduction-16, after-block, depth-1 run was configured for 40 epochs, and its [training record](results/isic_adapter_tiny_reduction16_after_block_depth1/training/README.md) gives the settings. Verify the actual checkpoint and architecture match before evaluation.
 
 ## Evaluation and samples
 
