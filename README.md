@@ -19,6 +19,7 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 ## Contents
 
 - [Overview and experiments](#experiments)
+- [IEEE paper](#ieee-paper)
 - [Results](#test-results)
 - [Failure cases](#failure-cases)
 - [Visual examples](#visual-examples)
@@ -56,11 +57,18 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 │   │   │   └── summary.csv
 │   │   └── samples/{train,val,test}/
 │   └── summary.csv
+├── ieee_paper.pdf
 ├── requirements.txt
 └── README.md
 ```
 
 Each architecture folder contains a complete Hiera source file. The results folders contain the corresponding diagrams, parameter workbooks, evaluation summaries and qualitative examples.
+
+## IEEE paper
+
+The compiled IEEE-style paper summarizes the adapter method, dataset and evaluation protocol, quantitative results, ablation studies, qualitative examples, and failure-case analysis.
+
+[Read the IEEE paper (PDF)](ieee_paper.pdf)
 
 ## Experiments
 
