@@ -38,6 +38,7 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 │   ├── Training_Sam2.ipynb
 │   └── Training Config/sam2.1_hiera_b+_MOSE_finetune.yaml
 ├── eval/
+│   ├── check_results.py
 │   ├── eval_sam2.ipynb
 │   ├── failure_analysis.py
 │   ├── lesion_size_by_configuration.py
@@ -241,6 +242,7 @@ All reported checkpoints were evaluated after eight epochs. The reduction-16, af
 ## Evaluation and samples
 
 - `eval/eval_sam2.ipynb` evaluates the adapted checkpoint with box and point prompts and records per-image metrics and split summaries.
+- `eval/check_results.py` recomputes the summary tables from the per-image scores and reports any value that does not match.
 - `eval/sam2_samples.ipynb` produces qualitative comparisons on selected images. The sample selection uses seed 42.
 
 Set the run directory, checkpoint, model name, Hiera source and data cache consistently for each experiment. Notebook settings are editable examples and may need adjustment when switching runs.
