@@ -20,6 +20,7 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 
 - [Overview and experiments](#experiments)
 - [Results](#test-results)
+- [Failure cases](#failure-cases)
 - [Visual examples](#visual-examples)
 - [Setup](#setup)
 - [Dataset](#dataset)
@@ -38,9 +39,11 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 │   └── Training Config/sam2.1_hiera_b+_MOSE_finetune.yaml
 ├── eval/
 │   ├── eval_sam2.ipynb
+│   ├── failure_analysis.py
 │   └── sam2_samples.ipynb
 ├── results/
 │   ├── isic_original/evaluation/
+│   ├── failure_analysis/
 │   ├── <adapter experiment>/
 │   │   ├── arch.jpeg or arch.png
 │   │   ├── parameters.xlsx
@@ -91,6 +94,29 @@ Mean IoU and Dice across 1,000 test images, in percent. Values are rounded to tw
 > **Best reported test configuration** — Reduction 4, after each block, depth 1: **89.91% box IoU** and **77.11% point IoU**.
 
 Reduction 4 after each block, depth 1, has the highest reported test means. The test comparisons are descriptive. Configuration and checkpoint selection should use validation data.
+
+## Failure cases
+
+This compares reduction 4 with zero-shot on each of the 1,000 test images.
+
+| | Box | Point |
+|---|---:|---:|
+| Images scoring below zero-shot | 134 | 170 |
+| Images losing more than 10 IoU points | 3 | 68 |
+| Images below 50% IoU (zero-shot) | 65 | 363 |
+| Images below 50% IoU (reduction 4) | 3 | 120 |
+
+Point prompts are least reliable on very large lesions. On the 38 images where the lesion covers at least 80% of the image, mean point IoU falls from 54.09% to 39.11%, while box IoU rises from 88.83% to 93.85%.
+
+![Failure cases with prompts and ground-truth masks](results/failure_analysis/failure_cases.png)
+
+These four images are extreme cases: the largest IoU loss and the lowest reduction-4 IoU for each prompt type. The figure shows the inputs, prompts and ground-truth masks, not the predictions.
+
+The scores for every image are in [`per_image.csv`](results/failure_analysis/per_image.csv), and the results by lesion size are in [`summary.csv`](results/failure_analysis/summary.csv). To reproduce them from the saved scores, without a GPU, run
+
+```bash
+python eval/failure_analysis.py --masks ISIC2018_Task1_Test_GroundTruth.zip --images <test image folder>
+```
 
 ## Visual examples
 
