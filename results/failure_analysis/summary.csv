@@ -1,0 +1,13 @@
+prompt,lesion_group,images,min_area_percent,max_area_percent,zero_shot_mean_iou,reduction4_mean_iou,worse_than_zero_shot,worse_by_over_10_points,zero_shot_below_50,reduction4_below_50
+box,all,1000,0.2,100.0,78.63,89.91,134,3,65,3
+box,small (lowest third),333,0.2,14.8,82.51,89.20,77,3,6,2
+box,medium (middle third),333,14.8,31.1,79.10,91.47,28,0,25,0
+box,large (highest third),334,31.1,100.0,74.29,89.07,29,0,34,1
+box,at least 60% of image,101,60.0,100.0,78.27,90.40,20,0,9,0
+box,at least 80% of image,38,80.9,100.0,88.83,93.85,14,0,1,0
+point,all,1000,0.2,100.0,56.68,77.11,170,68,363,120
+point,small (lowest third),333,0.2,14.8,62.85,82.48,59,20,79,6
+point,medium (middle third),333,14.8,31.1,57.27,82.12,40,5,126,22
+point,large (highest third),334,31.1,100.0,49.94,66.76,71,43,158,92
+point,at least 60% of image,101,60.0,100.0,51.69,51.85,43,29,44,52
+point,at least 80% of image,38,80.9,100.0,54.09,39.11,22,18,17,26
