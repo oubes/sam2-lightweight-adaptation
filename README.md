@@ -1,6 +1,31 @@
-# SAM 2 Lightweight Adaptation for Skin Lesion Segmentation
+<div align="center">
+
+# SAM 2 Lightweight Adaptation
+
+### Skin Lesion Segmentation with Residual Bottleneck Adapters
+
+![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
+![PyTorch](https://img.shields.io/badge/PyTorch-EE4C2C?logo=pytorch&logoColor=white)
+![SAM 2.1](https://img.shields.io/badge/SAM_2.1-Hiera_Tiny-2563EB)
+![Dataset](https://img.shields.io/badge/Dataset-ISIC_2018-0F766E)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+**8 adapter configurations · 3 ablation axes · Box & Point prompts**
+
+</div>
 
 This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on ISIC 2018 Task 1. The pretrained model weights are frozen during adapter training. Eight configurations vary bottleneck reduction, placement, and depth.
+
+## Contents
+
+- [Overview and experiments](#experiments)
+- [Results](#test-results)
+- [Visual examples](#visual-examples)
+- [Setup](#setup)
+- [Dataset](#dataset)
+- [Training](#training)
+- [Evaluation](#evaluation-and-samples)
+- [Repository structure](#repository-structure)
 
 ## Repository structure
 
@@ -17,7 +42,7 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 ├── results/
 │   ├── isic_original/evaluation/
 │   ├── <adapter experiment>/
-│   │   ├── arch.jpeg
+│   │   ├── arch.jpeg or arch.png
 │   │   ├── parameters.xlsx
 │   │   ├── evaluation/
 │   │   │   ├── train.csv
@@ -65,7 +90,63 @@ Mean IoU and Dice across 1,000 test images, in percent. Values are rounded to tw
 | Reduction 16, before block, depth 1 | 89.11 | 94.02 | 73.56 | 81.51 |
 | Reduction 16, after stage, depth 1 | 83.87 | 90.28 | 61.47 | 71.83 |
 
+> **Best reported test configuration** — Reduction 4, after each block, depth 1: **89.91% box IoU** and **77.11% point IoU**.
+
 Reduction 4 after each block, depth 1, has the highest reported test means. The test comparisons are descriptive. Configuration and checkpoint selection should use validation data.
+
+## Visual examples
+
+The figures below show the reduction-4, after-block, depth-1 configuration. Each row contains the input, ground truth, zero-shot prediction and adapted prediction.
+
+### Adapter architecture
+
+<p align="center">
+  <img src="results/isic_adapter_tiny_reduction4_after_block_depth1/arch.jpeg" alt="SAM 2 Hiera Tiny with after-block adapters" width="85%">
+</p>
+
+### Test predictions
+
+**Box prompts**
+
+![Test box-prompt comparison](results/isic_adapter_tiny_reduction4_after_block_depth1/samples/test/test_samples_box_prompt.png)
+
+**Point prompts**
+
+![Test point-prompt comparison](results/isic_adapter_tiny_reduction4_after_block_depth1/samples/test/test_samples_point_prompt.png)
+
+Green marks correct lesion pixels, red marks missed lesion pixels, and blue marks false positives.
+
+<details>
+<summary>Training and validation examples</summary>
+
+#### Training
+
+![Training box prompts](results/isic_adapter_tiny_reduction4_after_block_depth1/samples/train/train_samples_box_prompt.png)
+
+![Training point prompts](results/isic_adapter_tiny_reduction4_after_block_depth1/samples/train/train_samples_point_prompt.png)
+
+#### Validation
+
+![Validation box prompts](results/isic_adapter_tiny_reduction4_after_block_depth1/samples/val/val_samples_box_prompt.png)
+
+![Validation point prompts](results/isic_adapter_tiny_reduction4_after_block_depth1/samples/val/val_samples_point_prompt.png)
+
+</details>
+
+<details>
+<summary>Browse other architecture diagrams</summary>
+
+| Configuration | Diagram | Parameters |
+|---|---|---|
+| Reduction 8, after block, depth 1 | [Architecture](results/isic_adapter_tiny_reduction8_after_block_depth1/arch.jpeg) | [Workbook](results/isic_adapter_tiny_reduction8_after_block_depth1/parameters.xlsx) |
+| Reduction 16, after block, depth 1 | [Architecture](results/isic_adapter_tiny_reduction16_after_block_depth1/arch.jpeg) | [Workbook](results/isic_adapter_tiny_reduction16_after_block_depth1/paramters.xlsx) |
+| Reduction 32, after block, depth 1 | [Architecture](results/isic_adapter_tiny_reduction32_after_block_depth1/arch.jpeg) | [Workbook](results/isic_adapter_tiny_reduction32_after_block_depth1/paramters.xlsx) |
+| Reduction 16, after block, depth 2 | [Architecture](results/isic_adapter_tiny_reduction16_after_block_depth2/arch.jpeg) | [Workbook](results/isic_adapter_tiny_reduction16_after_block_depth2/parameters.xlsx) |
+| Reduction 16, after block, depth 3 | [Architecture](results/isic_adapter_tiny_reduction16_after_block_depth3/arch.jpeg) | [Workbook](results/isic_adapter_tiny_reduction16_after_block_depth3/parameters.xlsx) |
+| Reduction 16, before block, depth 1 | [Architecture](results/isic_adapter_tiny_reduction16_before_blocks_depth1/arch.jpeg) | [Workbook](results/isic_adapter_tiny_reduction16_before_blocks_depth1/paramters.xlsx) |
+| Reduction 16, after stage, depth 1 | [Architecture](results/isic_adapter_tiny_reduction16_after_stage_depth1/arch.png) | [Workbook](results/isic_adapter_tiny_reduction16_after_stage_depth1/paramters.xlsx) |
+
+</details>
 
 ## Setup
 
@@ -134,4 +215,5 @@ python analysis/paired_stats.py --help
 | Belal Bahr | Evaluation and qualitative comparisons |
 
 Developed for Advanced Digital Image and Video Processing (CSE681), Ain Shams University.
+
 
