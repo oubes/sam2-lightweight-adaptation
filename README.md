@@ -20,6 +20,7 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 
 - [Overview and experiments](#experiments)
 - [Results](#test-results)
+- [Failure cases](#failure-cases)
 - [Visual examples](#visual-examples)
 - [Setup](#setup)
 - [Dataset](#dataset)
@@ -37,10 +38,14 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 │   ├── Training_Sam2.ipynb
 │   └── Training Config/sam2.1_hiera_b+_MOSE_finetune.yaml
 ├── eval/
+│   ├── check_results.py
 │   ├── eval_sam2.ipynb
+│   ├── failure_analysis.py
+│   ├── lesion_size_by_configuration.py
 │   └── sam2_samples.ipynb
 ├── results/
 │   ├── isic_original/evaluation/
+│   ├── failure_analysis/
 │   ├── <adapter experiment>/
 │   │   ├── arch.jpeg or arch.png
 │   │   ├── parameters.xlsx
@@ -91,6 +96,53 @@ Mean IoU and Dice across 1,000 test images, in percent. Values are rounded to tw
 > **Best reported test configuration** — Reduction 4, after each block, depth 1: **89.91% box IoU** and **77.11% point IoU**.
 
 Reduction 4 after each block, depth 1, has the highest reported test means. The test comparisons are descriptive. Configuration and checkpoint selection should use validation data.
+
+## Failure cases
+
+This compares reduction 4 with zero-shot on each of the 1,000 test images.
+
+| | Box | Point |
+|---|---:|---:|
+| Images scoring below zero-shot | 134 | 170 |
+| Images losing more than 10 IoU points | 3 | 68 |
+| Images below 50% IoU (zero-shot) | 65 | 363 |
+| Images below 50% IoU (reduction 4) | 3 | 120 |
+
+Point prompts are least reliable on very large lesions. On the 38 images where the lesion covers at least 80% of the image, mean point IoU falls from 54.09% to 39.11%, while box IoU rises from 88.83% to 93.85%.
+
+![Failure cases with prompts and ground-truth masks](results/failure_analysis/failure_cases.png)
+
+These four images are extreme cases: the largest IoU loss and the lowest reduction-4 IoU for each prompt type. The figure shows the inputs, prompts and ground-truth masks, not the predictions.
+
+The scores for every image are in [`per_image.csv`](results/failure_analysis/per_image.csv), and the results by lesion size are in [`summary.csv`](results/failure_analysis/summary.csv). To reproduce them from the saved scores, without a GPU, run
+
+```bash
+python eval/failure_analysis.py --masks ISIC2018_Task1_Test_GroundTruth.zip --images <test image folder>
+```
+
+### Very large lesions in every configuration
+
+Mean IoU on the 38 test images where the lesion covers at least 80% of the image.
+
+| Configuration | Box IoU | Point IoU | Worse than zero-shot (point) |
+|---|---:|---:|---:|
+| Zero-shot | 88.83 | 54.09 | |
+| Reduction 4 | 93.85 | 39.11 | 22 of 38 |
+| Reduction 8 | 93.55 | 36.50 | 24 of 38 |
+| Reduction 16 | 93.37 | 33.71 | 25 of 38 |
+| Reduction 32 | 90.09 | 39.57 | 26 of 38 |
+| Depth 2 | 93.02 | 33.09 | 25 of 38 |
+| Depth 3 | 92.94 | 33.00 | 25 of 38 |
+| Before block | 93.26 | 33.60 | 25 of 38 |
+| After stage | 88.17 | 44.61 | 24 of 38 |
+
+All eight configurations score below zero-shot with point prompts on these images, so the problem is not specific to reduction 4. With box prompts, every configuration except after stage improves. This group is small, so differences between configurations should be read with care.
+
+The full results by lesion size are in [`by_configuration.csv`](results/failure_analysis/by_configuration.csv). To reproduce them, run
+
+```bash
+python eval/lesion_size_by_configuration.py
+```
 
 ## Visual examples
 
@@ -185,11 +237,12 @@ Images use `ISIC_xxxxxxx.jpg` and masks use `ISIC_xxxxxxx_segmentation.png`. The
 4. Use the YAML in `Training/Training Config/` and check its paths and training settings in the notebook.
 5. Run the training notebook and keep the checkpoint in the matching experiment run directory.
 
-The reported experiments use eight epochs. Verify the actual checkpoint and architecture match before evaluation.
+All reported checkpoints were evaluated after eight epochs. The reduction-16, after-block, depth-1 run was configured for 40 epochs, and its [training record](results/isic_adapter_tiny_reduction16_after_block_depth1/training/README.md) gives the settings. Verify the actual checkpoint and architecture match before evaluation.
 
 ## Evaluation and samples
 
 - `eval/eval_sam2.ipynb` evaluates the adapted checkpoint with box and point prompts and records per-image metrics and split summaries.
+- `eval/check_results.py` recomputes the summary tables from the per-image scores and reports any value that does not match.
 - `eval/sam2_samples.ipynb` produces qualitative comparisons on selected images. The sample selection uses seed 42.
 
 Set the run directory, checkpoint, model name, Hiera source and data cache consistently for each experiment. Notebook settings are editable examples and may need adjustment when switching runs.
