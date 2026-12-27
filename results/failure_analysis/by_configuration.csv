@@ -1,0 +1,97 @@
+configuration,prompt,lesion_group,images,zero_shot_mean_iou,adapter_mean_iou,change,worse_than_zero_shot,adapter_below_50
+Reduction 4,box,all,1000,78.63,89.91,11.28,134,3
+Reduction 4,box,small (lowest third),333,82.51,89.20,6.69,77,2
+Reduction 4,box,medium (middle third),333,79.10,91.47,12.37,28,0
+Reduction 4,box,large (highest third),334,74.29,89.07,14.78,29,1
+Reduction 4,box,at least 60% of image,101,78.27,90.40,12.12,20,0
+Reduction 4,box,at least 80% of image,38,88.83,93.85,5.02,14,0
+Reduction 4,point,all,1000,56.68,77.11,20.43,170,120
+Reduction 4,point,small (lowest third),333,62.85,82.48,19.63,59,6
+Reduction 4,point,medium (middle third),333,57.27,82.12,24.84,40,22
+Reduction 4,point,large (highest third),334,49.94,66.76,16.82,71,92
+Reduction 4,point,at least 60% of image,101,51.69,51.85,0.16,43,52
+Reduction 4,point,at least 80% of image,38,54.09,39.11,-14.98,22,26
+Reduction 8,box,all,1000,78.63,89.52,10.89,146,3
+Reduction 8,box,small (lowest third),333,82.51,88.84,6.33,84,2
+Reduction 8,box,medium (middle third),333,79.10,91.11,12.01,31,0
+Reduction 8,box,large (highest third),334,74.29,88.63,14.33,31,1
+Reduction 8,box,at least 60% of image,101,78.27,89.96,11.69,21,0
+Reduction 8,box,at least 80% of image,38,88.83,93.55,4.73,14,0
+Reduction 8,point,all,1000,56.68,75.37,18.69,176,142
+Reduction 8,point,small (lowest third),333,62.85,82.10,19.25,54,10
+Reduction 8,point,medium (middle third),333,57.27,80.01,22.74,43,31
+Reduction 8,point,large (highest third),334,49.94,64.03,14.09,79,101
+Reduction 8,point,at least 60% of image,101,51.69,48.70,-2.99,46,52
+Reduction 8,point,at least 80% of image,38,54.09,36.50,-17.59,24,25
+Reduction 16,box,all,1000,78.63,89.25,10.61,132,4
+Reduction 16,box,small (lowest third),333,82.51,88.77,6.26,74,2
+Reduction 16,box,medium (middle third),333,79.10,90.83,11.73,27,0
+Reduction 16,box,large (highest third),334,74.29,88.14,13.84,31,2
+Reduction 16,box,at least 60% of image,101,78.27,89.42,11.15,22,1
+Reduction 16,box,at least 80% of image,38,88.83,93.37,4.54,13,0
+Reduction 16,point,all,1000,56.68,73.31,16.63,177,170
+Reduction 16,point,small (lowest third),333,62.85,81.09,18.24,47,17
+Reduction 16,point,medium (middle third),333,57.27,78.09,20.82,43,37
+Reduction 16,point,large (highest third),334,49.94,60.80,10.86,87,116
+Reduction 16,point,at least 60% of image,101,51.69,45.44,-6.25,49,57
+Reduction 16,point,at least 80% of image,38,54.09,33.71,-20.38,25,28
+Reduction 32,box,all,1000,78.63,86.19,7.56,96,18
+Reduction 32,box,small (lowest third),333,82.51,87.87,5.36,38,2
+Reduction 32,box,medium (middle third),333,79.10,87.80,8.70,17,2
+Reduction 32,box,large (highest third),334,74.29,82.90,8.61,41,14
+Reduction 32,box,at least 60% of image,101,78.27,82.20,3.93,25,7
+Reduction 32,box,at least 80% of image,38,88.83,90.09,1.26,10,1
+Reduction 32,point,all,1000,56.68,65.96,9.28,172,262
+Reduction 32,point,small (lowest third),333,62.85,75.52,12.67,27,35
+Reduction 32,point,medium (middle third),333,57.27,68.57,11.29,38,82
+Reduction 32,point,large (highest third),334,49.94,53.83,3.89,107,145
+Reduction 32,point,at least 60% of image,101,51.69,45.08,-6.61,57,54
+Reduction 32,point,at least 80% of image,38,54.09,39.57,-14.52,26,22
+Depth 2,box,all,1000,78.63,88.39,9.76,121,9
+Depth 2,box,small (lowest third),333,82.51,88.74,6.23,63,2
+Depth 2,box,medium (middle third),333,79.10,90.13,11.03,24,0
+Depth 2,box,large (highest third),334,74.29,86.30,12.01,34,7
+Depth 2,box,at least 60% of image,101,78.27,86.61,8.34,24,3
+Depth 2,box,at least 80% of image,38,88.83,93.02,4.19,13,0
+Depth 2,point,all,1000,56.68,71.33,14.65,169,202
+Depth 2,point,small (lowest third),333,62.85,80.23,17.38,36,23
+Depth 2,point,medium (middle third),333,57.27,75.69,18.41,39,50
+Depth 2,point,large (highest third),334,49.94,58.11,8.17,94,129
+Depth 2,point,at least 60% of image,101,51.69,43.62,-8.07,55,59
+Depth 2,point,at least 80% of image,38,54.09,33.09,-21.00,25,27
+Depth 3,box,all,1000,78.63,88.04,9.41,111,9
+Depth 3,box,small (lowest third),333,82.51,88.66,6.15,55,2
+Depth 3,box,medium (middle third),333,79.10,89.74,10.64,24,0
+Depth 3,box,large (highest third),334,74.29,85.73,11.44,32,7
+Depth 3,box,at least 60% of image,101,78.27,86.05,7.78,21,3
+Depth 3,box,at least 80% of image,38,88.83,92.94,4.11,10,0
+Depth 3,point,all,1000,56.68,70.00,13.32,174,212
+Depth 3,point,small (lowest third),333,62.85,79.29,16.44,36,27
+Depth 3,point,medium (middle third),333,57.27,74.18,16.91,40,54
+Depth 3,point,large (highest third),334,49.94,56.57,6.63,98,131
+Depth 3,point,at least 60% of image,101,51.69,42.48,-9.21,56,60
+Depth 3,point,at least 80% of image,38,54.09,33.00,-21.09,25,27
+Before block,box,all,1000,78.63,89.11,10.48,132,4
+Before block,box,small (lowest third),333,82.51,88.72,6.20,75,2
+Before block,box,medium (middle third),333,79.10,90.74,11.64,27,0
+Before block,box,large (highest third),334,74.29,87.87,13.58,30,2
+Before block,box,at least 60% of image,101,78.27,88.91,10.64,22,1
+Before block,box,at least 80% of image,38,88.83,93.26,4.43,13,0
+Before block,point,all,1000,56.68,73.56,16.88,176,168
+Before block,point,small (lowest third),333,62.85,80.91,18.06,48,17
+Before block,point,medium (middle third),333,57.27,78.40,21.12,44,36
+Before block,point,large (highest third),334,49.94,61.42,11.48,84,115
+Before block,point,at least 60% of image,101,51.69,45.95,-5.74,51,57
+Before block,point,at least 80% of image,38,54.09,33.60,-20.49,25,28
+After stage,box,all,1000,78.63,83.87,5.24,94,33
+After stage,box,small (lowest third),333,82.51,86.54,4.03,33,3
+After stage,box,medium (middle third),333,79.10,85.08,5.98,16,9
+After stage,box,large (highest third),334,74.29,79.99,5.70,45,21
+After stage,box,at least 60% of image,101,78.27,80.61,2.34,25,8
+After stage,box,at least 80% of image,38,88.83,88.17,-0.66,12,1
+After stage,point,all,1000,56.68,61.47,4.79,207,294
+After stage,point,small (lowest third),333,62.85,70.51,7.66,23,48
+After stage,point,medium (middle third),333,57.27,62.84,5.56,55,99
+After stage,point,large (highest third),334,49.94,51.10,1.16,129,147
+After stage,point,at least 60% of image,101,51.69,46.69,-5.00,55,48
+After stage,point,at least 80% of image,38,54.09,44.61,-9.48,24,19

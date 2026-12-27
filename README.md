@@ -40,6 +40,7 @@ This project evaluates residual bottleneck adapters for SAM 2.1 Hiera Tiny on IS
 ├── eval/
 │   ├── eval_sam2.ipynb
 │   ├── failure_analysis.py
+│   ├── lesion_size_by_configuration.py
 │   └── sam2_samples.ipynb
 ├── results/
 │   ├── isic_original/evaluation/
@@ -116,6 +117,30 @@ The scores for every image are in [`per_image.csv`](results/failure_analysis/per
 
 ```bash
 python eval/failure_analysis.py --masks ISIC2018_Task1_Test_GroundTruth.zip --images <test image folder>
+```
+
+### Very large lesions in every configuration
+
+Mean IoU on the 38 test images where the lesion covers at least 80% of the image.
+
+| Configuration | Box IoU | Point IoU | Worse than zero-shot (point) |
+|---|---:|---:|---:|
+| Zero-shot | 88.83 | 54.09 | |
+| Reduction 4 | 93.85 | 39.11 | 22 of 38 |
+| Reduction 8 | 93.55 | 36.50 | 24 of 38 |
+| Reduction 16 | 93.37 | 33.71 | 25 of 38 |
+| Reduction 32 | 90.09 | 39.57 | 26 of 38 |
+| Depth 2 | 93.02 | 33.09 | 25 of 38 |
+| Depth 3 | 92.94 | 33.00 | 25 of 38 |
+| Before block | 93.26 | 33.60 | 25 of 38 |
+| After stage | 88.17 | 44.61 | 24 of 38 |
+
+All eight configurations score below zero-shot with point prompts on these images, so the problem is not specific to reduction 4. With box prompts, every configuration except after stage improves. This group is small, so differences between configurations should be read with care.
+
+The full results by lesion size are in [`by_configuration.csv`](results/failure_analysis/by_configuration.csv). To reproduce them, run
+
+```bash
+python eval/lesion_size_by_configuration.py
 ```
 
 ## Visual examples
